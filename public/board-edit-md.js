@@ -51,13 +51,6 @@
     return out;
   }
 
-  function setTaskText(body, lineIdx, text) {
-    const out = body.slice();
-    const done = /^- \[[xX]\]/.test(out[lineIdx]);
-    out[lineIdx] = '- [' + (done ? 'x' : ' ') + '] ' + text;
-    return out;
-  }
-
   function removeTask(body, lineIdx) {
     return body.filter((_, i) => i !== lineIdx);
   }
@@ -68,7 +61,6 @@
     cardFromMd,
     addTask,
     setTaskDone,
-    setTaskText,
     removeTask
   });
 

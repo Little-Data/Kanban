@@ -459,6 +459,24 @@ textarea:focus {
   flex-direction: column;
 }
 
+/* 源码编辑与实时预览并排 */
+.source-row {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+}
+
+.source-row textarea {
+  flex: 1;
+  min-width: 0;
+}
+
+#detail-live {
+  flex: 1;
+  min-width: 0;
+}
+
 #detail-source textarea,
 #desc-source textarea {
   flex: 1;
@@ -875,6 +893,10 @@ body.embed #board-desc {
   .source-view textarea,
   .source-view > div {
     min-height: 42vh;
+  }
+
+  .source-row {
+    flex-direction: column;
   }
 
   .modal {

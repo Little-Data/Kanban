@@ -96,7 +96,15 @@ function setDetailMode(mode) {
   // 图片插入只在编辑（源码）模式下出现
   $('#detail-upload').hidden = !src;
   $('#detail-imgurl').hidden = !src;
-  if (src) $('#detail-text').value = BoardMD.cardToMd(editingCard._card);
+  if (src) {
+    $('#detail-text').value = BoardMD.cardToMd(editingCard._card);
+    updateDetailLive();
+  }
+}
+
+// 源码编辑时的实时预览：改完立刻能看到效果，不必先点应用
+function updateDetailLive() {
+  $('#detail-live').innerHTML = parseMd($('#detail-text').value);
 }
 
 function addSubtask() {
@@ -115,6 +123,7 @@ function bindDetail() {
   $('#detail-title').title = '双击重命名卡片';
   $('#detail-mode-btn').onclick = () => setDetailMode('source');
   $('#detail-revert').onclick = () => setDetailMode('preview');
+  $('#detail-text').oninput = updateDetailLive;
 
   $('#detail-apply').onclick = () => {
     const card = BoardMD.cardFromMd($('#detail-text').value);
@@ -158,13 +167,14 @@ function bindDetail() {
     }
   };
 
-  // 预览里的子任务：勾选、删除、双击改名
+  // 预览里的子任务：勾选立即切换删除线（改名请用编辑源码）
   $('#detail-preview').addEventListener('change', (e) => {
     const t = e.target;
     if (!t.matches('input[data-task]') || !editingCard) return;
     const card = editingCard._card;
     const line = BoardMD.taskLineIndexes(card.body)[Number(t.dataset.task)];
     card.body = BoardMD.setTaskDone(card.body, line, t.checked);
+    t.closest('.task-item').classList.toggle('done', t.checked);
     refreshCard();
     scheduleSave();
   });
@@ -177,20 +187,6 @@ function bindDetail() {
     const text = card.body[line].replace(/^- \[[ xX]\]\s?/, '');
     if (!confirm('删除子任务「' + text + '」？')) return;
     card.body = BoardMD.removeTask(card.body, line);
-    refreshCard();
-    renderDetail();
-    scheduleSave();
-  });
-
-  $('#detail-preview').addEventListener('dblclick', (e) => {
-    const span = e.target.closest('.task-text');
-    if (!span || !editingCard) return;
-    const card = editingCard._card;
-    const line = BoardMD.taskLineIndexes(card.body)[Number(span.closest('.task-item').querySelector('input').dataset.task)];
-    const cur = card.body[line].replace(/^- \[[ xX]\]\s?/, '');
-    const text = prompt('子任务', cur);
-    if (!text || !text.trim()) return;
-    card.body = BoardMD.setTaskText(card.body, line, text.trim());
     refreshCard();
     renderDetail();
     scheduleSave();

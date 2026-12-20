@@ -61,7 +61,10 @@
       </div>
       <div id="detail-preview" class="modal-preview md"></div>
       <!--EDIT_ONLY--><div id="detail-source" hidden>
-        <textarea id="detail-text" spellcheck="false" placeholder="卡片的 Markdown 源码"></textarea>
+        <div class="source-row">
+          <textarea id="detail-text" spellcheck="false" placeholder="卡片的 Markdown 源码"></textarea>
+          <div id="detail-live" class="modal-preview md"></div>
+        </div>
         <div class="modal-ops">
           <button id="detail-apply" class="primary">应用</button>
           <button id="detail-revert">放弃修改</button>
